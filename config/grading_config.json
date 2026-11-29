@@ -1,0 +1,37 @@
+{
+  "required_files": [
+    "examples/data/liver_cirrhosis.csv",
+    "examples/data/insurance.csv"
+  ],
+  "bonus_max": 20,
+  "parts": [
+    {
+      "id": "task_1",
+      "name": "Завдання 1: Підготовка даних",
+      "tag": "task-1-data",
+      "max_points": 15,
+      "rubric_query": "1. Підготовка та попередні обробка даних"
+    },
+    {
+      "id": "task_2",
+      "name": "Завдання 2: Власна нейромережа",
+      "tag": "task-2-ann",
+      "max_points": 25,
+      "rubric_query": "2. Власна нейромережа з нуля (Hand-crafted ANN)"
+    },
+    {
+      "id": "task_3",
+      "name": "Завдання 3: Нейромережа Keras",
+      "tag": "task-3-keras",
+      "max_points": 25,
+      "rubric_query": "3. Нейромережа за допомогою фреймворку TensorFlow"
+    },
+    {
+      "id": "task_4",
+      "name": "Завдання 4: Оформлення та висновки",
+      "tag": "task-4-conclusions",
+      "max_points": 15,
+      "rubric_query": "4. Оформлення та фінальні висновки Структура коду Висновки"
+    }
+  ]
+}

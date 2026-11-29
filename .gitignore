@@ -216,3 +216,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# AI Grader v2
+logs/
+faiss_index/
+report_v2_*.html
+eval/report_v2_*.html
+reports/
+.ruff_cache/

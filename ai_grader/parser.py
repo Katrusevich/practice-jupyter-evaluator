@@ -1,5 +1,6 @@
 """Модуль для парсингу Jupyter Notebook та екстракції даних для AI-оцінювання."""
 
+import json
 import logging
 import warnings
 from pathlib import Path
@@ -14,6 +15,19 @@ logger = logging.getLogger(__name__)
 warnings.filterwarnings("ignore", category=UserWarning, module="nbformat")
 
 
+# Поля, дозволені стандартом nbformat 4 у виводах комірок. Решту (напр. 'jetTransient',
+# яке дописує PyCharm) прибираємо, інакше nbformat друкує великий ERROR при валідації.
+_OUTPUT_FIELDS = {"output_type", "data", "metadata", "execution_count", "name", "text",
+                  "ename", "evalue", "traceback"}
+
+
+def _strip_extra_output_fields(raw: dict) -> None:
+    for cell in raw.get("cells", []):
+        for output in cell.get("outputs", []):
+            for key in [k for k in output if k not in _OUTPUT_FIELDS]:
+                del output[key]
+
+
 def load_notebook(path: str | Path) -> NotebookNode:
     """
     Зчитує файл .ipynb за допомогою nbformat.
@@ -26,8 +40,9 @@ def load_notebook(path: str | Path) -> NotebookNode:
         raise FileNotFoundError(f"Notebook not found: {notebook_path}")
 
     try:
-        with notebook_path.open("r", encoding="utf-8") as file:
-            notebook = nbformat.read(file, as_version=4)
+        raw = json.loads(notebook_path.read_text(encoding="utf-8"))
+        _strip_extra_output_fields(raw)
+        notebook = nbformat.reads(json.dumps(raw), as_version=4)
         
         # Виправляємо структуру (додаємо відсутні id комірок)
         from nbformat.validator import normalize
@@ -35,7 +50,7 @@ def load_notebook(path: str | Path) -> NotebookNode:
         
         logger.info("Ноутбук успішно завантажено: %s", notebook_path.name)
         return notebook
-    except nbformat.NBFormatError as exc:
+    except (nbformat.NBFormatError, json.JSONDecodeError) as exc:
         logger.error("Некоректний формат ноутбука %s: %s", notebook_path, exc)
         raise ValueError(f"Invalid notebook format: {exc}") from exc
     except OSError as exc:

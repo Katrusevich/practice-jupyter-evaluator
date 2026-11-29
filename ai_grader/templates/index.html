@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    {% include "_head.html" %}
+    <title>AI Grader</title>
+</head>
+<body>
+<div class="app-wrapper">
+    <header class="app-header">
+        <a class="app-header-title" href="/">AI Grader</a>
+        <span class="app-header-meta">{{ model }}</span>
+    </header>
+
+    <main class="panel">
+        <h1>Перевірка лабораторної</h1>
+        <p class="lead">Завантажте Jupyter Notebook — агенти оцінять код, пояснення й графіки за рубрикою.</p>
+
+        {% if error %}<div class="error" role="alert"><i class="fa-solid fa-circle-exclamation"></i> {{ error }}</div>{% endif %}
+
+        <form id="grade-form" action="/grade" method="post" enctype="multipart/form-data">
+            <label class="dropzone" id="dropzone">
+                <i class="fa-regular fa-file-code"></i>
+                <span class="file-name" id="file-name">Оберіть або перетягніть файл .ipynb</span>
+                <span class="hint">до 15 МБ</span>
+                <input type="file" name="file" id="file" accept=".ipynb" required>
+            </label>
+
+            <div class="field">
+                <label for="key">Ключ доступу</label>
+                <input type="password" name="key" id="key" autocomplete="current-password" required>
+            </div>
+
+            <button class="btn" id="submit"><span class="spinner"></span><span id="btn-text">Оцінити</span></button>
+        </form>
+    </main>
+
+    <section class="panel">
+        <h3>Як це працює</h3>
+        <ul class="steps">
+            <li><i class="fa-solid fa-magnifying-glass"></i><span>Гібридний пошук (FAISS + BM25) знаходить потрібні розділи рубрики.</span></li>
+            <li><i class="fa-solid fa-code"></i><span>Агент-аналітик сам викликає інструменти AST і ruff. Код студента не запускається.</span></li>
+            <li><i class="fa-solid fa-scale-balanced"></i><span>Агент-оцінювач ставить бали, бачить і графіки.</span></li>
+            <li><i class="fa-solid fa-user-check"></i><span>Агент-рецензент перевіряє оцінку і за потреби повертає її на доробку (до 2 разів).</span></li>
+        </ul>
+    </section>
+
+    <p class="footer">Перевірка триває 3–5 хвилин: кожне завдання проходять чотири агенти. Після простою сервер прокидається близько хвилини.</p>
+</div>
+
+<script>
+    const form = document.getElementById('grade-form');
+    const input = document.getElementById('file');
+    const zone = document.getElementById('dropzone');
+    const nameEl = document.getElementById('file-name');
+
+    const showName = () => { if (input.files[0]) nameEl.textContent = input.files[0].name; };
+    input.addEventListener('change', showName);
+
+    ['dragenter', 'dragover'].forEach(e => zone.addEventListener(e, ev => { ev.preventDefault(); zone.classList.add('drag'); }));
+    ['dragleave', 'drop'].forEach(e => zone.addEventListener(e, ev => { ev.preventDefault(); zone.classList.remove('drag'); }));
+    zone.addEventListener('drop', ev => { input.files = ev.dataTransfer.files; showName(); });
+
+    form.addEventListener('submit', () => {
+        const btn = document.getElementById('submit');
+        btn.disabled = true;
+        btn.classList.add('loading');
+        document.getElementById('btn-text').textContent = 'Оцінюю… (3–5 хв, не закривайте сторінку)';
+        document.querySelectorAll('.error').forEach(el => el.remove());  // стара помилка більше не актуальна
+    });
+</script>
+</body>
+</html>

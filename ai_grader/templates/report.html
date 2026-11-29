@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    {% include "_head.html" %}
+    <title>Звіт — {{ filename }}</title>
+</head>
+<body>
+<div class="app-wrapper wide">
+    <header class="app-header">
+        <a class="app-header-title" href="/">AI Grader</a>
+        <span class="app-header-meta">{{ filename }}<br>{{ model }} · {{ generated_at }}</span>
+    </header>
+
+    <section class="panel">
+        <div class="summary">
+            <div class="stat main"><div class="value">{{ total }} / {{ max_total }}</div><div class="label">Загальний бал</div></div>
+            {% for t in tasks %}
+            <div class="stat"><div class="value">{{ '—' if t.error else t.score ~ '/' ~ t.max_points }}</div><div class="label">Завдання {{ loop.index }}</div></div>
+            {% endfor %}
+            {% if bonus_max %}
+            <div class="stat"><div class="value">+{{ bonus }}</div><div class="label">Бонус понад 100 (макс. +{{ bonus_max }})</div></div>
+            {% endif %}
+        </div>
+    </section>
+
+    <div class="tasks">
+        {% for t in tasks %}
+        <article class="panel task-card">
+            <div class="task-head">
+                <h2>{{ t.name }}</h2>
+                <span class="task-score">{{ '—' if t.error else t.score }} / {{ t.max_points }}</span>
+            </div>
+            {% if t.error %}
+            <div class="error" role="alert"><i class="fa-solid fa-cloud-bolt"></i> {{ t.error }}</div>
+            {% else %}
+            <div class="bar"><div class="bar-fill {{ t.level }}" style="width: {{ t.pct }}%"></div></div>
+
+            <div class="chips">
+                <span class="chip"><i class="fa-solid fa-code"></i> Код: {{ t.code_score }}</span>
+                <span class="chip"><i class="fa-regular fa-file-lines"></i> Текст: {{ t.text_score }}</span>
+                <span class="chip"><i class="fa-solid fa-chart-line"></i> Графіки: {{ t.graphs_score }}</span>
+                {% if t.bonus_score %}<span class="chip bonus"><i class="fa-solid fa-star"></i> Бонус: +{{ t.bonus_score }}</span>{% endif %}
+            </div>
+
+            <div class="feedback">{{ t.feedback }}</div>
+
+            {% if t.attempts %}
+            <p class="review {{ '' if t.approved else 'limit' }}">
+                <i class="fa-solid {{ 'fa-user-check' if t.approved else 'fa-hourglass-end' }}"></i>
+                Рецензія: раундів {{ t.attempts }}, {{ 'схвалено' if t.approved else 'досягнуто ліміту доробок' }}
+            </p>
+            {% endif %}
+            {% endif %}
+
+            {% if t.images %}
+            <div class="gallery">
+                {% for img in t.images %}
+                <img src="data:{{ img.mime_type }};base64,{{ img.base64_data }}" alt="Графік {{ loop.index }}" tabindex="0">
+                {% endfor %}
+            </div>
+            {% endif %}
+        </article>
+        {% else %}
+        <article class="panel"><p class="lead">Немає оцінених завдань. Перевірте теги комірок у ноутбуці.</p></article>
+        {% endfor %}
+    </div>
+
+    <p class="footer no-print"><a class="btn btn-light" href="/">Перевірити ще одну роботу</a></p>
+</div>
+</body>
+</html>

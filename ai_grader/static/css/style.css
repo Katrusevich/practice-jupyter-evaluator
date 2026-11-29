@@ -1,0 +1,226 @@
+/* AI Grader v2 — стиль у дусі Cassiopeia (палітра Old Money).
+   Усі кольори, шрифти й радіуси — у :root, одна зміна оновлює весь сайт. */
+:root {
+    --cream-bg: #F0EAD6;
+    --cream-panel: #F8F5EE;
+    --camel-dark: #BFA07A;
+    --camel-light: #D4BD9E;
+    --light-accent: #EBE5D9;
+    --navy: #1A2639;
+    --forest-green: #2C4C3B;
+    --chocolate: #4A3B32;
+    --gray-text: #6A717D;
+    --gold: #C9A227;
+    --danger: #8B3A3A;
+
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Lato', sans-serif;
+
+    --radius-xl: 30px;
+    --radius-md: 15px;
+    --radius-sm: 8px;
+    --shadow: 0 15px 35px rgba(26, 38, 57, 0.06);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background: var(--cream-bg);
+    color: var(--navy);
+    font-family: var(--font-body);
+    line-height: 1.55;
+    min-height: 100vh;
+    padding: 1rem;
+}
+
+h1, h2, h3 { font-family: var(--font-heading); color: var(--navy); }
+
+/* ---------- Каркас ---------- */
+.app-wrapper { width: 100%; max-width: 520px; margin: 0 auto; }
+.app-wrapper.wide { max-width: 1000px; }
+
+.app-header {
+    background: var(--forest-green);
+    color: var(--cream-panel);
+    border-radius: var(--radius-xl);
+    padding: 1.1rem 1.5rem;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    box-shadow: 0 10px 25px rgba(26, 38, 57, 0.12);
+}
+.app-header-title {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.3rem;
+    color: var(--cream-panel);
+    text-decoration: none;
+    white-space: nowrap;
+}
+.app-header-meta { font-size: 0.75rem; opacity: 0.85; text-align: right; overflow-wrap: anywhere; }
+
+.panel {
+    background: var(--cream-panel);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow);
+    padding: 2rem 1.5rem;
+    margin-bottom: 1rem;
+}
+.panel h1 { font-size: 1.6rem; margin-bottom: 0.4rem; }
+.lead { color: var(--gray-text); font-size: 0.95rem; margin-bottom: 1.5rem; }
+
+/* ---------- Форма завантаження ---------- */
+.dropzone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 2rem 1rem;
+    border: 2px dashed var(--camel-dark);
+    border-radius: var(--radius-md);
+    background: var(--light-accent);
+    text-align: center;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+}
+.dropzone:hover, .dropzone.drag { background: var(--camel-light); border-color: var(--chocolate); }
+.dropzone i { font-size: 2rem; color: var(--chocolate); }
+.dropzone .hint { font-size: 0.8rem; color: var(--gray-text); }
+.dropzone .file-name { font-weight: 700; color: var(--forest-green); overflow-wrap: anywhere; }
+.dropzone input { display: none; }
+
+.field { margin-top: 1rem; }
+.field label { display: block; font-size: 0.8rem; font-weight: 700; color: var(--chocolate); margin-bottom: 0.3rem; }
+.field input {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--camel-light);
+    border-radius: var(--radius-md);
+    background: #fff;
+    font: inherit;
+    color: var(--navy);
+}
+.field input:focus { outline: 2px solid var(--camel-dark); border-color: transparent; }
+
+.btn {
+    width: 100%;
+    margin-top: 1.5rem;
+    padding: 0.9rem 1rem;
+    border: none;
+    border-radius: var(--radius-md);
+    background: var(--forest-green);
+    color: var(--cream-panel);
+    font: 700 1rem var(--font-body);
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+.btn:hover { opacity: 0.9; }
+.btn:disabled { opacity: 0.6; cursor: progress; }
+.btn-light { background: var(--camel-dark); width: auto; display: inline-block; text-decoration: none; padding: 0.7rem 1.5rem; }
+
+.spinner {
+    display: none;
+    width: 1rem; height: 1rem;
+    margin-right: 0.5rem;
+    vertical-align: -2px;
+    border: 2px solid var(--cream-panel);
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+.loading .spinner { display: inline-block; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.error {
+    background: #F4E3E3;
+    color: var(--danger);
+    border-radius: var(--radius-md);
+    padding: 0.8rem 1rem;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+}
+
+/* ---------- Як це працює ---------- */
+.steps { list-style: none; display: grid; gap: 0.7rem; }
+.steps li { display: flex; gap: 0.8rem; align-items: flex-start; font-size: 0.9rem; line-height: 1.55; }
+/* line-height як у тексту: іконка стає по центру першого рядка, а не вище нього */
+.steps i { color: var(--camel-dark); width: 1.2rem; flex-shrink: 0; text-align: center; line-height: inherit; }
+.panel h3 { font-size: 1.05rem; margin-bottom: 1rem; }
+
+/* ---------- Звіт: підсумок ---------- */
+.summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 0.8rem; }
+.stat {
+    background: var(--light-accent);
+    border-radius: var(--radius-md);
+    padding: 1rem;
+    text-align: center;
+}
+.stat.main { background: var(--camel-light); }
+.stat .value { font-family: var(--font-heading); font-size: 1.7rem; font-weight: 700; color: var(--chocolate); }
+.stat .label { font-size: 0.75rem; color: var(--gray-text); text-transform: uppercase; letter-spacing: 0.05em; }
+
+/* ---------- Звіт: картки завдань ---------- */
+.tasks { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); }
+.task-card { margin-bottom: 0; }
+.task-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 0.8rem; }
+.task-head h2 { font-size: 1.15rem; }
+.task-score { font-family: var(--font-heading); font-weight: 700; font-size: 1.4rem; white-space: nowrap; }
+
+.bar { height: 8px; background: var(--light-accent); border-radius: 5px; overflow: hidden; margin-bottom: 1rem; }
+.bar-fill { height: 100%; border-radius: 5px; }
+.good { background: var(--forest-green); }
+.warn { background: var(--gold); }
+.bad  { background: var(--danger); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+.chip {
+    background: var(--light-accent);
+    border-radius: 20px;
+    padding: 0.3rem 0.8rem;
+    font-size: 0.8rem;
+    color: var(--chocolate);
+}
+.chip.bonus { background: #DDE6DF; color: var(--forest-green); }
+
+.feedback {
+    background: #fff;
+    border-left: 4px solid var(--camel-dark);
+    border-radius: var(--radius-sm);
+    padding: 1rem;
+    font-size: 0.92rem;
+    white-space: pre-wrap;
+    margin-bottom: 1rem;
+}
+.review { font-size: 0.8rem; color: var(--gray-text); margin-bottom: 1rem; }
+.review i { color: var(--forest-green); }
+.review.limit i { color: var(--gold); }
+
+.gallery { display: flex; gap: 0.6rem; overflow-x: auto; padding-bottom: 0.4rem; }
+.gallery img {
+    max-height: 180px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--camel-light);
+    background: #fff;
+    cursor: zoom-in;
+}
+.gallery img:target, .gallery img:focus { max-height: 70vh; outline: none; }
+
+.footer { text-align: center; color: var(--gray-text); font-size: 0.8rem; padding: 1rem 0 2rem; }
+.footer a { color: var(--chocolate); }
+
+/* ---------- ПК: ширше, картки в дві колонки ---------- */
+@media (min-width: 900px) {
+    body { padding: 2rem; }
+    .panel { padding: 2.2rem 2.4rem; }
+    .tasks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ---------- Друк звіту ---------- */
+@media print {
+    body { background: #fff; padding: 0; }
+    .panel, .app-header { box-shadow: none; }
+    .no-print { display: none; }
+}

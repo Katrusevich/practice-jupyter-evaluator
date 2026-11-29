@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: ai-grader-v2
+    runtime: python
+    plan: free
+    branch: v2-langgraph
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.1
+      - key: GRADER_MODEL
+        value: gemini-3.1-flash-lite
+      # Секрети: значення вписуються вручну в Render → Environment, у git їх немає
+      - key: GOOGLE_API_KEY
+        sync: false
+      - key: ACCESS_KEY
+        sync: false
+      # Трейсинг вимкнено, доки не задано LANGSMITH_API_KEY (інакше лог засмічують помилки 401)
+      - key: LANGSMITH_TRACING
+        value: "false"
+      - key: LANGSMITH_PROJECT
+        value: ai-grader
+      - key: LANGSMITH_API_KEY
+        sync: false
